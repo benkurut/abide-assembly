@@ -522,5 +522,5 @@ header{background:rgba(23,16,14,.96);border-color:var(--line)}
   if(burger&&links){burger.addEventListener('click',function(){var open=links.classList.toggle('open');burger.setAttribute('aria-expanded',open?'true':'false');});}
 })();
 </script>
-</body>
+<script>(function(){function send(n,el){if(typeof gtag!=='function')return;gtag('event',n,{link_url:el&&el.href?el.href.split('?')[0]:location.pathname,page_path:location.pathname,transport_type:'beacon'});}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(h.indexOf('tel:')===0)send('click_call',a);else if(/google\.[^/]+\/maps|maps\.app\.goo\.gl/.test(h))send('click_directions',a);else if(h.indexOf('onrealm.org')>-1)send('click_give',a);},true);document.addEventListener('submit',function(e){if(e.target&&e.target.id==='prayerForm')send('submit_prayer_request',null);},true);})();</script></body>
 </html>
