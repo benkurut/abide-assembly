@@ -99,12 +99,6 @@ header.scrolled{background:rgba(22,9,13,.88);backdrop-filter:blur(14px);border-c
 .hero-bar b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.12rem;line-height:1.25;display:block}
 .hero-bar span{color:var(--muted);font-size:.92rem}
 
-/* marquee */
-.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--ink2);padding:16px 0}
-.marquee-track{display:flex;gap:48px;width:max-content;animation:scroll 30s linear infinite;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.marquee-track em{color:var(--gold);font-style:normal}
-@keyframes scroll{to{transform:translateX(-50%)}}
-
 /* verse */
 .verse{text-align:center;padding:110px 0 30px}
 .verse blockquote{margin:0 auto;max-width:900px;font-size:clamp(1.7rem,4.4vw,2.9rem);line-height:1.28}
@@ -150,8 +144,6 @@ header.scrolled{background:rgba(22,9,13,.88);backdrop-filter:blur(14px);border-c
 .countdown span{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .expect{display:grid;gap:14px}
 .expect article{display:flex;gap:18px;background:rgba(247,236,218,.05);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.expect .ic{flex:0 0 48px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,var(--gold),var(--flame));color:#241006}
-.expect .ic svg{width:24px;height:24px}
 .expect h3{font-size:1.18rem;margin-bottom:4px}
 .expect p{margin:0;color:var(--muted)}
 .visit-photo{border-radius:var(--radius);overflow:hidden;margin-bottom:18px}
@@ -252,7 +244,6 @@ form .btn{margin-top:22px;width:100%;justify-content:center}
 .give-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,9,13,.35),rgba(22,9,13,.92))}
 .give-card>*{position:relative;z-index:2}
 .give-card .spacer{flex:1;min-height:90px}
-.soon{display:inline-block;border:1px dashed rgba(233,162,59,.7);color:var(--gold);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.85rem;margin-top:14px;align-self:flex-start}
 .give-reach{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
 .give-reach div{background:rgba(22,9,13,.55);border:1px solid var(--line);border-radius:16px;padding:16px 18px;backdrop-filter:blur(6px)}
 .give-reach b{display:block;font-family:"Bricolage Grotesque",sans-serif;margin-bottom:4px}
@@ -327,7 +318,7 @@ footer ul a:hover{color:var(--gold)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .hero-bg img,.marquee-track,.hero .kicker i{animation:none}
+  .hero-bg img,.hero .kicker i{animation:none}
   .rv{opacity:1;transform:none;transition:none}
 }
 
@@ -397,6 +388,41 @@ header{background:rgba(23,16,14,.96);border-color:var(--line)}
 .fact small{display:block;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;color:var(--gold);font-weight:700;margin-bottom:5px}
 .fact b{font-size:1.08rem}
 @media(max-width:900px){.page-grid{grid-template-columns:1fr}.side{position:static}}
+
+/* unslop polish pass (Dec 24): remove remaining AI-design tells.
+   Direction: warm printed church bulletin, not a SaaS template.
+   Gold is for action and small labels only; the particle hero is the
+   one signature detail. Palette, type, layout and copy unchanged. */
+/* labels: quieter tracking, less shouty */
+.eyebrow{letter-spacing:.1em;font-weight:600;font-size:.8rem}
+.hero .kicker{letter-spacing:.1em}
+.hero-bar small,.fact small{letter-spacing:.12em}
+.quotes small{letter-spacing:.12em}
+.countdown span{letter-spacing:.14em}
+.min .tag{letter-spacing:.12em}
+/* flat editorial lists instead of glass/gradient cards */
+.expect article{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:26px 0}
+.expect{gap:0}
+.quotes a{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0}
+.quotes{gap:0}
+.quotes a:hover{border-top-color:rgba(233,162,59,.7);transform:none}
+.countdown div{background:transparent;border:0;border-top:2px solid rgba(233,162,59,.55);border-radius:0;padding:14px 0 4px;text-align:left}
+.countdown b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:2.3rem}
+.award{background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:20px 0}
+.give-reach div{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0;backdrop-filter:none}
+.tab.active{background:rgba(233,162,59,.06)}
+/* section bands: solid warm tone, no plum gradient wash */
+.vision{background:#1d1210}
+.beliefs{background:#1a100e}
+/* no hover lifts or photo zooms; colour change is enough */
+.min:hover{transform:none}
+.social-icons a:hover,.social-icons a:focus-visible{transform:none}
+.gallery figure:hover img{transform:none}
+.gallery img{transition:none}
+/* small print details */
+::selection{background:var(--gold);color:#241006}
+summary:hover{color:var(--gold)}
+.page-body a,.side a{text-underline-offset:3px}
 </style>
 </head>
 <body style="background:#17100e;color:#f7ecda">

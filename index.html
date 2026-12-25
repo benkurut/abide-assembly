@@ -103,12 +103,6 @@ header.scrolled{background:rgba(22,9,13,.88);backdrop-filter:blur(14px);border-c
 .hero-bar b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.12rem;line-height:1.25;display:block}
 .hero-bar span{color:var(--muted);font-size:.92rem}
 
-/* marquee */
-.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--ink2);padding:16px 0}
-.marquee-track{display:flex;gap:48px;width:max-content;animation:scroll 30s linear infinite;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.marquee-track em{color:var(--gold);font-style:normal}
-@keyframes scroll{to{transform:translateX(-50%)}}
-
 /* verse */
 .verse{text-align:center;padding:110px 0 30px}
 .verse blockquote{margin:0 auto;max-width:900px;font-size:clamp(1.7rem,4.4vw,2.9rem);line-height:1.28}
@@ -154,8 +148,6 @@ header.scrolled{background:rgba(22,9,13,.88);backdrop-filter:blur(14px);border-c
 .countdown span{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .expect{display:grid;gap:14px}
 .expect article{display:flex;gap:18px;background:rgba(247,236,218,.05);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.expect .ic{flex:0 0 48px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,var(--gold),var(--flame));color:#241006}
-.expect .ic svg{width:24px;height:24px}
 .expect h3{font-size:1.18rem;margin-bottom:4px}
 .expect p{margin:0;color:var(--muted)}
 .visit-photo{border-radius:var(--radius);overflow:hidden;margin-bottom:18px}
@@ -256,7 +248,6 @@ form .btn{margin-top:22px;width:100%;justify-content:center}
 .give-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,9,13,.35),rgba(22,9,13,.92))}
 .give-card>*{position:relative;z-index:2}
 .give-card .spacer{flex:1;min-height:90px}
-.soon{display:inline-block;border:1px dashed rgba(233,162,59,.7);color:var(--gold);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.85rem;margin-top:14px;align-self:flex-start}
 .give-reach{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
 .give-reach div{background:rgba(22,9,13,.55);border:1px solid var(--line);border-radius:16px;padding:16px 18px;backdrop-filter:blur(6px)}
 .give-reach b{display:block;font-family:"Bricolage Grotesque",sans-serif;margin-bottom:4px}
@@ -331,7 +322,7 @@ footer ul a:hover{color:var(--gold)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .hero-bg img,.marquee-track,.hero .kicker i{animation:none}
+  .hero-bg img,.hero .kicker i{animation:none}
   .rv{opacity:1;transform:none;transition:none}
 }
 
@@ -376,6 +367,41 @@ input,select,textarea{border-radius:4px!important}
 details{box-shadow:none!important}
 @media(max-width:760px){section{padding:72px 0}#ministries .sec-head,#family .sec-head{margin-left:0}.min-grid .min:first-child,.gallery figure:first-child{grid-column:auto}.give-card{padding:26px 22px}}
 @media(max-width:560px){.hero h1{font-size:clamp(2.75rem,13vw,3.4rem);max-width:100%;overflow-wrap:normal;word-break:normal}}
+
+/* unslop polish pass (Dec 24): remove remaining AI-design tells.
+   Direction: warm printed church bulletin, not a SaaS template.
+   Gold is for action and small labels only; the particle hero is the
+   one signature detail. Palette, type, layout and copy unchanged. */
+/* labels: quieter tracking, less shouty */
+.eyebrow{letter-spacing:.1em;font-weight:600;font-size:.8rem}
+.hero .kicker{letter-spacing:.1em}
+.hero-bar small,.fact small{letter-spacing:.12em}
+.quotes small{letter-spacing:.12em}
+.countdown span{letter-spacing:.14em}
+.min .tag{letter-spacing:.12em}
+/* flat editorial lists instead of glass/gradient cards */
+.expect article{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:26px 0}
+.expect{gap:0}
+.quotes a{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0}
+.quotes{gap:0}
+.quotes a:hover{border-top-color:rgba(233,162,59,.7);transform:none}
+.countdown div{background:transparent;border:0;border-top:2px solid rgba(233,162,59,.55);border-radius:0;padding:14px 0 4px;text-align:left}
+.countdown b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:2.3rem}
+.award{background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:20px 0}
+.give-reach div{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0;backdrop-filter:none}
+.tab.active{background:rgba(233,162,59,.06)}
+/* section bands: solid warm tone, no plum gradient wash */
+.vision{background:#1d1210}
+.beliefs{background:#1a100e}
+/* no hover lifts or photo zooms; colour change is enough */
+.min:hover{transform:none}
+.social-icons a:hover,.social-icons a:focus-visible{transform:none}
+.gallery figure:hover img{transform:none}
+.gallery img{transition:none}
+/* small print details */
+::selection{background:var(--gold);color:#241006}
+summary:hover{color:var(--gold)}
+.page-body a,.side a{text-underline-offset:3px}
 </style>
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript></head>
 <body style="background:#16090d;color:#f7ecda">
@@ -1007,6 +1033,92 @@ details{box-shadow:none!important}
   document.addEventListener('submit', function(e){
     if(e.target && e.target.id==='prayerForm') send('submit_prayer_request', null);
   }, true);
+})();
+</script>
+<!-- Gold particle hero (approved Dec 22; vanilla canvas, off for reduced motion / Save-Data) -->
+<style>
+#goldParticles{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.9}
+@media (prefers-reduced-motion: reduce){#goldParticles{display:none}}
+</style>
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saveData=navigator.connection&&navigator.connection.saveData;
+  if(reduce||saveData)return;
+  function start(){
+    var hero=document.querySelector('.hero'); if(!hero)return;
+    var canvas=document.createElement('canvas'); canvas.id='goldParticles';
+    canvas.setAttribute('aria-hidden','true');
+    hero.appendChild(canvas);
+    var ctx=canvas.getContext('2d'); if(!ctx)return;
+    var sprite=document.createElement('canvas'); sprite.width=sprite.height=64;
+    var sctx=sprite.getContext('2d');
+    var grad=sctx.createRadialGradient(32,32,0,32,32,32);
+    grad.addColorStop(0,'rgba(255,220,150,1)');
+    grad.addColorStop(0.35,'rgba(255,205,110,0.55)');
+    grad.addColorStop(1,'rgba(233,162,59,0)');
+    sctx.fillStyle=grad; sctx.fillRect(0,0,64,64);
+    var W=0,H=0,DPR=1,parts=[],running=true,visible=true,mx=0,my=0,tx=0,ty=0;
+    var frames=0,frameMs=0,last=performance.now(),startT=last;
+    function resize(){
+      var r=hero.getBoundingClientRect();
+      DPR=Math.min(window.devicePixelRatio||1,1.5);
+      W=Math.max(1,Math.round(r.width)); H=Math.max(1,Math.round(r.height));
+      canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
+      canvas.style.width=W+'px'; canvas.style.height=H+'px';
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+      var count=Math.round(Math.min(90,Math.max(28,(W*H)/22000)));
+      if(W<640)count=Math.min(count,45);
+      parts=[];
+      for(var i=0;i<count;i++){
+        var z=0.3+Math.random()*0.7;
+        parts.push({x:Math.random()*W,y:Math.random()*H,z:z,
+          r:(0.9+Math.random()*2.2)*z,
+          vy:-(0.06+Math.random()*0.22)*z,
+          vx:(Math.random()-0.5)*0.08*z,
+          phase:Math.random()*Math.PI*2,
+          tw:0.4+Math.random()*0.9});
+      }
+    }
+    resize();
+    var resizeT; window.addEventListener('resize',function(){clearTimeout(resizeT);resizeT=setTimeout(resize,150);},{passive:true});
+    hero.addEventListener('pointermove',function(e){
+      var r=hero.getBoundingClientRect();
+      tx=((e.clientX-r.left)/r.width-0.5)*2; ty=((e.clientY-r.top)/r.height-0.5)*2;
+    },{passive:true});
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){visible=en[0].isIntersecting;},{threshold:0.02}).observe(hero);
+    }
+    document.addEventListener('visibilitychange',function(){running=!document.hidden;});
+    function tick(now){
+      requestAnimationFrame(tick);
+      var dt=now-last; last=now;
+      if(!running||!visible)return;
+      if(dt>0&&dt<250){frames++;frameMs+=dt;}
+      mx+=(tx-mx)*0.04; my+=(ty-my)*0.04;
+      ctx.clearRect(0,0,W,H);
+      var t=now/1000;
+      for(var i=0;i<parts.length;i++){
+        var p=parts[i];
+        p.y+=p.vy; p.x+=p.vx+Math.sin(t*0.5+p.phase)*0.05*p.z;
+        if(p.y<-6){p.y=H+6;p.x=Math.random()*W;}
+        if(p.x<-6)p.x=W+6; if(p.x>W+6)p.x=-6;
+        var a=0.30+0.62*p.z*(0.55+0.45*Math.sin(t*p.tw+p.phase));
+        var px=p.x+mx*14*p.z, py=p.y+my*10*p.z;
+        var size=p.r*7;
+        ctx.globalAlpha=Math.min(1,a);
+        ctx.drawImage(sprite,px-size/2,py-size/2,size,size);
+      }
+      ctx.globalAlpha=1;
+      window.__particlePerf={count:parts.length,frames:frames,
+        avgFrameMs:frames?+(frameMs/frames).toFixed(2):0,
+        fps:frames?+(1000/(frameMs/frames)).toFixed(1):0,
+        elapsedMs:Math.round(now-startT),width:W,height:H,dpr:DPR};
+    }
+    requestAnimationFrame(tick);
+  }
+  if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:1200});
+  else window.addEventListener('load',function(){setTimeout(start,300);});
 })();
 </script>
 </body>
