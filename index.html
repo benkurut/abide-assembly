@@ -1,7 +1,16 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- analytics stripped in local test copy -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QDQ8CPXQ5R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QDQ8CPXQ5R');
+  gtag('config', 'AW-18650485564');
+  gtag('config', 'GTM-NVFSHLSM');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -12,8 +21,11 @@
 <meta property="og:title" content="Abide Assembly of God | Willoughby Hills, Ohio">
 <meta property="og:description" content="Different backgrounds. One community. Sundays 4 PM at the Impact Center, 28870 Chardon Rd, Willoughby Hills, Ohio.">
 <meta property="og:url" content="https://abideassembly.com/">
-<meta property="og:image" content="https://abideassembly.com/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://abideassembly.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abide Assembly of God, Sundays 4 PM, Willoughby Hills, Ohio">
 <meta name="twitter:image" content="https://abideassembly.com/og-image.jpg">
 
 <meta name="twitter:title" content="Abide Assembly of God | Willoughby Hills, Ohio">
@@ -65,7 +77,7 @@ header.scrolled{background:rgba(22,9,13,.88);backdrop-filter:blur(14px);border-c
 .navlinks{display:flex;gap:2px;align-items:center}
 .navlinks a{text-decoration:none;font-weight:600;font-size:.93rem;padding:12px 11px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
 .navlinks a:hover{background:rgba(247,236,218,.1);color:var(--gold)}
-.navlinks a.cta{background:linear-gradient(120deg,var(--gold),var(--flame));color:#241006;margin-left:8px;padding-inline:18px}
+.navlinks a.cta{background:linear-gradient(120deg,var(--gold),var(--flame));color:#241006;margin-left:8px;padding-inline:18px}.navlinks a.cta-give{border:1px solid rgba(233,162,59,.65);color:var(--gold);margin-left:4px}.navlinks a.cta-give:hover{background:rgba(233,162,59,.14)}
 .burger{display:none;background:none;border:1px solid var(--line);border-radius:12px;color:var(--cream);width:48px;height:48px;font-size:1.3rem;cursor:pointer}
 
 /* hero */
@@ -382,7 +394,7 @@ details{box-shadow:none!important}
       <a href="#beliefs">Beliefs</a>
       <a href="#sermons">Sermons</a>
       <a href="#prayer">Prayer</a>
-      <a href="give.html">Give</a>
+      <a class="cta-give" href="give.html">Give</a>
       <a href="contact.html">Contact</a>
       <a class="cta" href="visit.html">Join us Sunday · 4 PM</a>
     </nav>
@@ -791,6 +803,10 @@ details{box-shadow:none!important}
       </div>
       <div class="faq rv">
         <details>
+          <summary>Is there a Telugu and Hindi church near Cleveland?</summary>
+          <p>Yes. Abide Assembly of God in Willoughby Hills, east of Cleveland, worships in Telugu, Hindi and English in the same service, Sundays at 4:00 PM at the Impact Center, 28870 Chardon Rd. The sermon is in English.</p>
+        </details>
+        <details>
           <summary>What time should I arrive?</summary>
           <p>Service starts Sundays at 4:00 PM at the Impact Center, 28870 Chardon Rd, Willoughby Hills. Arrive a few minutes early and use the 2nd entrance. Someone will greet you at the door. Fellowship is at 5:30 PM. Please stay.</p>
         </details>
@@ -963,92 +979,31 @@ details{box-shadow:none!important}
   }
 })();
 </script>
-<!-- TEST ONLY: subtle ThreeUI-inspired gold particle hero (vanilla canvas, no Three.js/React) -->
-<style>
-#goldParticles{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.9}
-@media (prefers-reduced-motion: reduce){#goldParticles{display:none}}
-</style>
+<!-- GA4 key-event click tracking: directions / call / give / prayer (no personal data) -->
 <script>
 (function(){
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var saveData=navigator.connection&&navigator.connection.saveData;
-  if(reduce||saveData)return;
-  function start(){
-    var hero=document.querySelector('.hero'); if(!hero)return;
-    var canvas=document.createElement('canvas'); canvas.id='goldParticles';
-    canvas.setAttribute('aria-hidden','true');
-    hero.appendChild(canvas);
-    var ctx=canvas.getContext('2d'); if(!ctx)return;
-    var sprite=document.createElement('canvas'); sprite.width=sprite.height=64;
-    var sctx=sprite.getContext('2d');
-    var grad=sctx.createRadialGradient(32,32,0,32,32,32);
-    grad.addColorStop(0,'rgba(255,220,150,1)');
-    grad.addColorStop(0.35,'rgba(255,205,110,0.55)');
-    grad.addColorStop(1,'rgba(233,162,59,0)');
-    sctx.fillStyle=grad; sctx.fillRect(0,0,64,64);
-    var W=0,H=0,DPR=1,parts=[],running=true,visible=true,mx=0,my=0,tx=0,ty=0;
-    var frames=0,frameMs=0,last=performance.now(),startT=last;
-    function resize(){
-      var r=hero.getBoundingClientRect();
-      DPR=Math.min(window.devicePixelRatio||1,1.5);
-      W=Math.max(1,Math.round(r.width)); H=Math.max(1,Math.round(r.height));
-      canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
-      canvas.style.width=W+'px'; canvas.style.height=H+'px';
-      ctx.setTransform(DPR,0,0,DPR,0,0);
-      var count=Math.round(Math.min(90,Math.max(28,(W*H)/22000)));
-      if(W<640)count=Math.min(count,45);
-      parts=[];
-      for(var i=0;i<count;i++){
-        var z=0.3+Math.random()*0.7;
-        parts.push({x:Math.random()*W,y:Math.random()*H,z:z,
-          r:(0.9+Math.random()*2.2)*z,
-          vy:-(0.06+Math.random()*0.22)*z,
-          vx:(Math.random()-0.5)*0.08*z,
-          phase:Math.random()*Math.PI*2,
-          tw:0.4+Math.random()*0.9});
-      }
-    }
-    resize();
-    var resizeT; window.addEventListener('resize',function(){clearTimeout(resizeT);resizeT=setTimeout(resize,150);},{passive:true});
-    hero.addEventListener('pointermove',function(e){
-      var r=hero.getBoundingClientRect();
-      tx=((e.clientX-r.left)/r.width-0.5)*2; ty=((e.clientY-r.top)/r.height-0.5)*2;
-    },{passive:true});
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(en){visible=en[0].isIntersecting;},{threshold:0.02}).observe(hero);
-    }
-    document.addEventListener('visibilitychange',function(){running=!document.hidden;});
-    function tick(now){
-      requestAnimationFrame(tick);
-      var dt=now-last; last=now;
-      if(!running||!visible)return;
-      if(dt>0&&dt<250){frames++;frameMs+=dt;}
-      mx+=(tx-mx)*0.04; my+=(ty-my)*0.04;
-      ctx.clearRect(0,0,W,H);
-      var t=now/1000;
-      for(var i=0;i<parts.length;i++){
-        var p=parts[i];
-        p.y+=p.vy; p.x+=p.vx+Math.sin(t*0.5+p.phase)*0.05*p.z;
-        if(p.y<-6){p.y=H+6;p.x=Math.random()*W;}
-        if(p.x<-6)p.x=W+6; if(p.x>W+6)p.x=-6;
-        var a=0.30+0.62*p.z*(0.55+0.45*Math.sin(t*p.tw+p.phase));
-        var px=p.x+mx*14*p.z, py=p.y+my*10*p.z;
-        var size=p.r*7;
-        ctx.globalAlpha=Math.min(1,a);
-        ctx.drawImage(sprite,px-size/2,py-size/2,size,size);
-      }
-      ctx.globalAlpha=1;
-      window.__particlePerf={count:parts.length,frames:frames,
-        avgFrameMs:frames?+(frameMs/frames).toFixed(2):0,
-        fps:frames?+(1000/(frameMs/frames)).toFixed(1):0,
-        elapsedMs:Math.round(now-startT),width:W,height:H,dpr:DPR};
-    }
-    requestAnimationFrame(tick);
+  function send(name, el){
+    if(typeof gtag!=='function') return;
+    gtag('event', name, {
+      link_url: el && el.href ? el.href.split('?')[0] : location.pathname,
+      link_text: el ? (el.textContent||'').trim().slice(0,80) : '',
+      page_path: location.pathname,
+      transport_type: 'beacon'
+    });
   }
-  if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:1200});
-  else window.addEventListener('load',function(){setTimeout(start,300);});
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('tel:')===0) send('click_call', a);
+    else if(/google\.[^/]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/.test(href)) send('click_directions', a);
+    else if(href.indexOf('onrealm.org')>-1) send('click_give', a);
+    else if(href.indexOf('mailto:')===0 && /prayer/i.test(href)) send('click_prayer_email', a);
+  }, true);
+  document.addEventListener('submit', function(e){
+    if(e.target && e.target.id==='prayerForm') send('submit_prayer_request', null);
+  }, true);
 })();
 </script>
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QDQ8CPXQ5R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QDQ8CPXQ5R');</script><script>(function(){function send(n,el){if(typeof gtag!=='function')return;gtag('event',n,{link_url:el&&el.href?el.href.split('?')[0]:location.pathname,page_path:location.pathname,transport_type:'beacon'});}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(h.indexOf('tel:')===0)send('click_call',a);else if(/google\.[^/]+\/maps|maps\.app\.goo\.gl/.test(h))send('click_directions',a);else if(h.indexOf('onrealm.org')>-1)send('click_give',a);},true);document.addEventListener('submit',function(e){if(e.target&&e.target.id==='prayerForm')send('submit_prayer_request',null);},true);})();</script></body>
+</body>
 </html>

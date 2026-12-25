@@ -22,10 +22,11 @@
 <meta property="og:description" content="Contact Abide Assembly of God, Willoughby Hills, Ohio. Charity ID 5558930. Email media@abideassembly.com. Sundays 4 PM, Impact Center, 28870 Chardon Rd, 2nd entrance.">
 <meta property="og:url" content="https://abideassembly.com/contact.html">
 <meta property="og:image" content="https://abideassembly.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abide Assembly of God, Sundays 4 PM, Willoughby Hills, Ohio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abideassembly.com/og-image.jpg">
-<meta name="twitter:title" content="Contact Us | Abide Assembly of God">
-<meta name="twitter:description" content="Contact Abide Assembly of God, Willoughby Hills, Ohio. Charity ID 5558930. Email media@abideassembly.com. Sundays 4 PM, Impact Center, 28870 Chardon Rd, 2nd entrance.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Church","name":"Abide Assembly of God","url":"https://abideassembly.com/","email":"media@abideassembly.com","identifier":{"@type":"PropertyValue","name":"Charity ID","value":"5558930"},"address":{"@type":"PostalAddress","streetAddress":"28870 Chardon Rd","addressLocality":"Willoughby Hills","addressRegion":"OH","postalCode":"44092","addressCountry":"US"}}
 </script>
@@ -72,7 +73,7 @@ header.scrolled{background:rgba(22,9,13,.88);backdrop-filter:blur(14px);border-c
 .navlinks{display:flex;gap:2px;align-items:center}
 .navlinks a{text-decoration:none;font-weight:600;font-size:.93rem;padding:12px 11px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
 .navlinks a:hover{background:rgba(247,236,218,.1);color:var(--gold)}
-.navlinks a.cta{background:linear-gradient(120deg,var(--gold),var(--flame));color:#241006;margin-left:8px;padding-inline:18px}
+.navlinks a.cta{background:linear-gradient(120deg,var(--gold),var(--flame));color:#241006;margin-left:8px;padding-inline:18px}.navlinks a.cta-give{border:1px solid rgba(233,162,59,.65);color:var(--gold);margin-left:4px}.navlinks a.cta-give:hover{background:rgba(233,162,59,.14)}
 .burger{display:none;background:none;border:1px solid var(--line);border-radius:12px;color:var(--cream);width:48px;height:48px;font-size:1.3rem;cursor:pointer}
 
 /* hero */
@@ -413,7 +414,7 @@ header{background:rgba(23,16,14,.96);border-color:var(--line)}
       <a href="index.html#beliefs">Beliefs</a>
       <a href="index.html#sermons">Sermons</a>
       <a href="index.html#prayer">Prayer</a>
-      <a href="give.html">Give</a>
+      <a class="cta-give" href="give.html">Give</a>
       <a href="contact.html">Contact</a>
       <a class="cta" href="visit.html">Join us Sunday &middot; 4 PM</a>
     </nav>
@@ -438,12 +439,12 @@ header{background:rgba(23,16,14,.96);border-color:var(--line)}
 <h2>Email</h2>
 <p>The best way to reach Abide Assembly of God is by email: <a href="mailto:media@abideassembly.com" style="color:var(--gold);font-weight:600">media@abideassembly.com</a>.</p>
 <p>Write to us about visiting on Sunday, prayer, giving, or anything else on your heart.</p>
-<h2>Visit in person</h2>
+<h2>Where can I visit Abide in person?</h2>
 <p><strong style="color:var(--cream)">Sundays at 4:00 PM</strong>, fellowship at 5:30 PM.<br>
 <strong style="color:var(--cream)">Impact Center, 28870 Chardon Rd, Willoughby Hills, OH 44092.</strong> Use the 2nd entrance.</p>
 <p><a class="btn btn-gold" href="visit.html">Plan your visit</a>
 <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=28870+Chardon+Rd+Willoughby+Hills+OH+44092" target="_blank" rel="noopener">Get directions</a></p>
-<h2>Prayer</h2>
+<h2>Can Abide pray for me?</h2>
 <p>If you are going through a hard season, you do not have to carry it alone. Send a prayer request through the <a href="index.html#prayer" style="color:var(--gold);font-weight:600">prayer section on the home page</a>, email <a href="mailto:media@abideassembly.com" style="color:var(--gold);font-weight:600">media@abideassembly.com</a>, or find Pastor Ben Kurut after the Sunday service. We will pray for you by name.</p>
 <h2>Find us online</h2>
 <ul>
@@ -467,7 +468,7 @@ Email: <a href="mailto:media@abideassembly.com" style="color:var(--gold);font-we
 <div class="fact"><small>Entrance</small><b>2nd entrance</b></div>
 <div class="fact"><small>Pastor</small><b>Ben Kurut</b></div>
 <div class="fact"><small>Email</small><b><a href="mailto:media@abideassembly.com">media@abideassembly.com</a></b></div>
-<p style="margin-top:24px"><a class="btn btn-gold" href="visit.html">Plan your visit</a></p></aside>
+<p style="margin-top:24px"><a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=28870+Chardon+Rd+Willoughby+Hills+OH+44092" target="_blank" rel="noopener">Get directions</a></p></aside>
     </div>
   </section>
 </main>
@@ -526,5 +527,31 @@ Email: <a href="mailto:media@abideassembly.com" style="color:var(--gold);font-we
   if(burger&&links){burger.addEventListener('click',function(){var open=links.classList.toggle('open');burger.setAttribute('aria-expanded',open?'true':'false');});}
 })();
 </script>
-<script>(function(){function send(n,el){if(typeof gtag!=='function')return;gtag('event',n,{link_url:el&&el.href?el.href.split('?')[0]:location.pathname,page_path:location.pathname,transport_type:'beacon'});}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(h.indexOf('tel:')===0)send('click_call',a);else if(/google\.[^/]+\/maps|maps\.app\.goo\.gl/.test(h))send('click_directions',a);else if(h.indexOf('onrealm.org')>-1)send('click_give',a);},true);document.addEventListener('submit',function(e){if(e.target&&e.target.id==='prayerForm')send('submit_prayer_request',null);},true);})();</script></body>
+<!-- GA4 key-event click tracking: directions / call / give / prayer (no personal data) -->
+<script>
+(function(){
+  function send(name, el){
+    if(typeof gtag!=='function') return;
+    gtag('event', name, {
+      link_url: el && el.href ? el.href.split('?')[0] : location.pathname,
+      link_text: el ? (el.textContent||'').trim().slice(0,80) : '',
+      page_path: location.pathname,
+      transport_type: 'beacon'
+    });
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('tel:')===0) send('click_call', a);
+    else if(/google\.[^/]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/.test(href)) send('click_directions', a);
+    else if(href.indexOf('onrealm.org')>-1) send('click_give', a);
+    else if(href.indexOf('mailto:')===0 && /prayer/i.test(href)) send('click_prayer_email', a);
+  }, true);
+  document.addEventListener('submit', function(e){
+    if(e.target && e.target.id==='prayerForm') send('submit_prayer_request', null);
+  }, true);
+})();
+</script>
+</body>
 </html>

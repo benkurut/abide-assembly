@@ -22,10 +22,11 @@
 <meta property="og:description" content="About Abide Assembly of God in Willoughby Hills, Ohio. Charity ID 5558930. Sundays 4 PM at the Impact Center, 28870 Chardon Rd. Pastor Ben Kurut.">
 <meta property="og:url" content="https://abideassembly.com/about.html">
 <meta property="og:image" content="https://abideassembly.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abide Assembly of God, Sundays 4 PM, Willoughby Hills, Ohio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abideassembly.com/og-image.jpg">
-<meta name="twitter:title" content="About Us | Abide Assembly of God">
-<meta name="twitter:description" content="About Abide Assembly of God in Willoughby Hills, Ohio. Charity ID 5558930. Sundays 4 PM at the Impact Center, 28870 Chardon Rd. Pastor Ben Kurut.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Church","name":"Abide Assembly of God","url":"https://abideassembly.com/","email":"media@abideassembly.com","identifier":{"@type":"PropertyValue","name":"Charity ID","value":"5558930"},"address":{"@type":"PostalAddress","streetAddress":"28870 Chardon Rd","addressLocality":"Willoughby Hills","addressRegion":"OH","postalCode":"44092","addressCountry":"US"}}
 </script>
@@ -72,7 +73,7 @@ header.scrolled{background:rgba(22,9,13,.88);backdrop-filter:blur(14px);border-c
 .navlinks{display:flex;gap:2px;align-items:center}
 .navlinks a{text-decoration:none;font-weight:600;font-size:.93rem;padding:12px 11px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
 .navlinks a:hover{background:rgba(247,236,218,.1);color:var(--gold)}
-.navlinks a.cta{background:linear-gradient(120deg,var(--gold),var(--flame));color:#241006;margin-left:8px;padding-inline:18px}
+.navlinks a.cta{background:linear-gradient(120deg,var(--gold),var(--flame));color:#241006;margin-left:8px;padding-inline:18px}.navlinks a.cta-give{border:1px solid rgba(233,162,59,.65);color:var(--gold);margin-left:4px}.navlinks a.cta-give:hover{background:rgba(233,162,59,.14)}
 .burger{display:none;background:none;border:1px solid var(--line);border-radius:12px;color:var(--cream);width:48px;height:48px;font-size:1.3rem;cursor:pointer}
 
 /* hero */
@@ -413,7 +414,7 @@ header{background:rgba(23,16,14,.96);border-color:var(--line)}
       <a href="index.html#beliefs">Beliefs</a>
       <a href="index.html#sermons">Sermons</a>
       <a href="index.html#prayer">Prayer</a>
-      <a href="give.html">Give</a>
+      <a class="cta-give" href="give.html">Give</a>
       <a href="contact.html">Contact</a>
       <a class="cta" href="visit.html">Join us Sunday &middot; 4 PM</a>
     </nav>
@@ -460,7 +461,7 @@ header{background:rgba(23,16,14,.96);border-color:var(--line)}
 <p>Our full statement of faith is on the <a href="index.html#beliefs" style="color:var(--gold);font-weight:600">beliefs section of the home page</a>.</p>
 <h2>Pastor Ben and family</h2>
 <p>Abide is led by Pastor Ben Kurut, with his wife Anu and their daughter Athira. Ben and Anu were baptized in Albany, New York on April 25, 2010. God later redirected them to Cleveland, where the nations have gathered. In 2021 Anu recovered after a ruptured brain aneurysm and 18 days in the ICU. Their family story is one reason Abide prays for people by name and believes God still heals and restores.</p>
-<h2>Sundays at Abide</h2>
+<h2>When and where does Abide meet on Sundays?</h2>
 <p>We meet Sundays at 4:00 PM at the Impact Center, 28870 Chardon Rd, Willoughby Hills, OH 44092. Use the 2nd entrance. Worship moves between Hindi, Telugu and English in the same service, and the sermon is in English. Children ages 0 to 12 have their own ministry during the service. Fellowship follows at 5:30 PM, and you are welcome to stay.</p>
 <p><a class="btn btn-gold" href="visit.html">Plan your visit</a></p>
 </div>
@@ -532,5 +533,31 @@ header{background:rgba(23,16,14,.96);border-color:var(--line)}
   if(burger&&links){burger.addEventListener('click',function(){var open=links.classList.toggle('open');burger.setAttribute('aria-expanded',open?'true':'false');});}
 })();
 </script>
-<script>(function(){function send(n,el){if(typeof gtag!=='function')return;gtag('event',n,{link_url:el&&el.href?el.href.split('?')[0]:location.pathname,page_path:location.pathname,transport_type:'beacon'});}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(h.indexOf('tel:')===0)send('click_call',a);else if(/google\.[^/]+\/maps|maps\.app\.goo\.gl/.test(h))send('click_directions',a);else if(h.indexOf('onrealm.org')>-1)send('click_give',a);},true);document.addEventListener('submit',function(e){if(e.target&&e.target.id==='prayerForm')send('submit_prayer_request',null);},true);})();</script></body>
+<!-- GA4 key-event click tracking: directions / call / give / prayer (no personal data) -->
+<script>
+(function(){
+  function send(name, el){
+    if(typeof gtag!=='function') return;
+    gtag('event', name, {
+      link_url: el && el.href ? el.href.split('?')[0] : location.pathname,
+      link_text: el ? (el.textContent||'').trim().slice(0,80) : '',
+      page_path: location.pathname,
+      transport_type: 'beacon'
+    });
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('tel:')===0) send('click_call', a);
+    else if(/google\.[^/]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/.test(href)) send('click_directions', a);
+    else if(href.indexOf('onrealm.org')>-1) send('click_give', a);
+    else if(href.indexOf('mailto:')===0 && /prayer/i.test(href)) send('click_prayer_email', a);
+  }, true);
+  document.addEventListener('submit', function(e){
+    if(e.target && e.target.id==='prayerForm') send('submit_prayer_request', null);
+  }, true);
+})();
+</script>
+</body>
 </html>
